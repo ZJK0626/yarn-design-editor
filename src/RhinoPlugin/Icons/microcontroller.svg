@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 0 124 48">
+  <!-- Microcontroller yarn: a quad flat package on the flexible circuit, with two capacitors, a crystal, and a status LED. -->
+  <rect x="10" y="12" width="76" height="24" rx="2.5" fill="#E0A340"/>
+  <path d="M16 17.4H37M16 21.8H37M16 26.2H37M16 30.6H37M59 17.4H80M59 21.8H80M59 26.2H80M59 30.6H80" stroke="#C98A2B" stroke-width="0.9" fill="none"/>
+  <g fill="#F3D58A">
+    <rect x="12" y="16" width="4" height="2.8" rx="0.5"/><rect x="12" y="20.4" width="4" height="2.8" rx="0.5"/>
+    <rect x="12" y="24.8" width="4" height="2.8" rx="0.5"/><rect x="12" y="29.2" width="4" height="2.8" rx="0.5"/>
+    <rect x="80" y="16" width="4" height="2.8" rx="0.5"/><rect x="80" y="20.4" width="4" height="2.8" rx="0.5"/>
+    <rect x="80" y="24.8" width="4" height="2.8" rx="0.5"/><rect x="80" y="29.2" width="4" height="2.8" rx="0.5"/>
+  </g>
+  <!-- The leads of the package, on its four sides. -->
+  <g fill="#C9CED6">
+    <rect x="40.6" y="13" width="1.6" height="2.4"/><rect x="43.8" y="13" width="1.6" height="2.4"/><rect x="47" y="13" width="1.6" height="2.4"/><rect x="50.2" y="13" width="1.6" height="2.4"/><rect x="53.4" y="13" width="1.6" height="2.4"/>
+    <rect x="40.6" y="32.6" width="1.6" height="2.4"/><rect x="43.8" y="32.6" width="1.6" height="2.4"/><rect x="47" y="32.6" width="1.6" height="2.4"/><rect x="50.2" y="32.6" width="1.6" height="2.4"/><rect x="53.4" y="32.6" width="1.6" height="2.4"/>
+    <rect x="37" y="16.6" width="2.4" height="1.6"/><rect x="37" y="19.8" width="2.4" height="1.6"/><rect x="37" y="23" width="2.4" height="1.6"/><rect x="37" y="26.2" width="2.4" height="1.6"/><rect x="37" y="29.4" width="2.4" height="1.6"/>
+    <rect x="56.6" y="16.6" width="2.4" height="1.6"/><rect x="56.6" y="19.8" width="2.4" height="1.6"/><rect x="56.6" y="23" width="2.4" height="1.6"/><rect x="56.6" y="26.2" width="2.4" height="1.6"/><rect x="56.6" y="29.4" width="2.4" height="1.6"/>
+  </g>
+  <rect x="39" y="15" width="18" height="18" rx="1" fill="#2B2F36"/>
+  <circle cx="42" cy="18" r="1.1" fill="#6B7280"/>
+  <rect x="44.5" y="22.4" width="9" height="1" fill="#4B5563"/><rect x="44.5" y="25" width="6" height="1" fill="#4B5563"/>
+  <!-- Two capacitors. -->
+  <rect x="24" y="14.6" width="6" height="2.8" fill="#C9CED6"/><rect x="25.3" y="14.6" width="3.4" height="2.8" fill="#C7A27A"/>
+  <rect x="24" y="30.6" width="6" height="2.8" fill="#C9CED6"/><rect x="25.3" y="30.6" width="3.4" height="2.8" fill="#C7A27A"/>
+  <!-- The crystal. -->
+  <rect x="64" y="27.4" width="9" height="5" rx="1.2" fill="#C9CED6"/><rect x="65.2" y="28.6" width="6.6" height="2.6" rx="0.8" fill="#B3BAC5"/>
+  <!-- The status LED: its light has the opacity {a}, and its glow {g}. -->
+  <circle cx="68.5" cy="17" r="4.5" fill="#34D058" opacity="{g}"/>
+  <rect x="65.5" y="15.6" width="6" height="2.8" fill="#C9CED6"/><rect x="66.8" y="15.6" width="3.4" height="2.8" fill="#EFEDE6"/>
+  <rect x="66.8" y="15.6" width="3.4" height="2.8" fill="#34D058" opacity="{a}"/>
+  <!-- The yarn: a strand from each pad of the bus, soldered on it, and the strands as one twisted yarn. {c} is the colour of the
+       yarn type. Made by tools/icons/yarn_strands.py from the places of the pads. -->
+  <g fill="none" stroke="{c}" stroke-linecap="round">
+    <path d="M14 17.4H8.5C4 17.4 3 24 -1.5 24M14 21.8H8.5C4 21.8 3 24 -1.5 24M14 26.2H8.5C4 26.2 3 24 -1.5 24M14 30.6H8.5C4 30.6 3 24 -1.5 24" stroke-width="1.1"/>
+    <path d="M-0.9 24H-14" stroke-width="2.4"/>
+    <path d="M82 17.4H87.5C92 17.4 93 24 97.5 24M82 21.8H87.5C92 21.8 93 24 97.5 24M82 26.2H87.5C92 26.2 93 24 97.5 24M82 30.6H87.5C92 30.6 93 24 97.5 24" stroke-width="1.1"/>
+    <path d="M96.9 24H110" stroke-width="2.4"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="0.26"><path d="M-6 25L-4.2 23M-9.6 25L-7.8 23M-13.2 25L-11.4 23M100.2 25L102 23M103.8 25L105.6 23M107.4 25L109.2 23"/></g>
+  <g fill="#D9DDE3"><circle cx="14" cy="17.4" r="0.95"/><circle cx="14" cy="21.8" r="0.95"/><circle cx="14" cy="26.2" r="0.95"/><circle cx="14" cy="30.6" r="0.95"/><circle cx="82" cy="17.4" r="0.95"/><circle cx="82" cy="21.8" r="0.95"/><circle cx="82" cy="26.2" r="0.95"/><circle cx="82" cy="30.6" r="0.95"/></g>
+</svg>

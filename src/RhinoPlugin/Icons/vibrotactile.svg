@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 0 124 48">
+  <!-- Vibrotactile yarn: a coin vibration motor on the flexible circuit, with its red and blue leads. -->
+  <rect x="18" y="14" width="60" height="20" rx="2.5" fill="#E0A340"/>
+  <path d="M24 17.4H30M24 30.6H30M66 17.4H72M66 21.8H72M66 26.2H72M66 30.6H72" stroke="#C98A2B" stroke-width="0.9" fill="none"/>
+  <g fill="#F3D58A">
+    <rect x="20" y="16" width="4" height="2.8" rx="0.5"/><rect x="20" y="20.4" width="4" height="2.8" rx="0.5"/>
+    <rect x="20" y="24.8" width="4" height="2.8" rx="0.5"/><rect x="20" y="29.2" width="4" height="2.8" rx="0.5"/>
+    <rect x="72" y="16" width="4" height="2.8" rx="0.5"/><rect x="72" y="20.4" width="4" height="2.8" rx="0.5"/>
+    <rect x="72" y="24.8" width="4" height="2.8" rx="0.5"/><rect x="72" y="29.2" width="4" height="2.8" rx="0.5"/>
+    <rect x="29.5" y="19.4" width="3.6" height="3.2" rx="0.5"/><rect x="29.5" y="25.4" width="3.6" height="3.2" rx="0.5"/>
+  </g>
+  <!-- The two leads, from their pads to the motor. -->
+  <path d="M31.3 21H42" stroke="#D9483B" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M31.3 27H42" stroke="#3B6FD9" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <!-- The motor: a flat metal can. -->
+  <circle cx="51" cy="24" r="11" fill="#A3AAB6"/>
+  <circle cx="51" cy="24" r="10" fill="#C5CAD3"/>
+  <circle cx="51" cy="24" r="6.6" fill="#D6DAE0"/>
+  <circle cx="51" cy="24" r="6.6" fill="none" stroke="#AEB4BF" stroke-width="0.7"/>
+  <circle cx="51" cy="24" r="1.5" fill="#8E96A3"/>
+  <!-- The yarn: a strand from each pad of the bus, soldered on it, and the strands as one twisted yarn. {c} is the colour of the
+       yarn type. Made by tools/icons/yarn_strands.py from the places of the pads. -->
+  <g fill="none" stroke="{c}" stroke-linecap="round">
+    <path d="M22 17.4H16.5C12 17.4 11 24 6.5 24M22 21.8H16.5C12 21.8 11 24 6.5 24M22 26.2H16.5C12 26.2 11 24 6.5 24M22 30.6H16.5C12 30.6 11 24 6.5 24" stroke-width="1.1"/>
+    <path d="M7.1 24H-14" stroke-width="2.4"/>
+    <path d="M74 17.4H79.5C84 17.4 85 24 89.5 24M74 21.8H79.5C84 21.8 85 24 89.5 24M74 26.2H79.5C84 26.2 85 24 89.5 24M74 30.6H79.5C84 30.6 85 24 89.5 24" stroke-width="1.1"/>
+    <path d="M88.9 24H110" stroke-width="2.4"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="0.26"><path d="M2 25L3.8 23M-1.6 25L0.2 23M-5.2 25L-3.4 23M-8.8 25L-7 23M-12.4 25L-10.6 23M92.2 25L94 23M95.8 25L97.6 23M99.4 25L101.2 23M103 25L104.8 23M106.6 25L108.4 23"/></g>
+  <g fill="#D9DDE3"><circle cx="22" cy="17.4" r="0.95"/><circle cx="22" cy="21.8" r="0.95"/><circle cx="22" cy="26.2" r="0.95"/><circle cx="22" cy="30.6" r="0.95"/><circle cx="74" cy="17.4" r="0.95"/><circle cx="74" cy="21.8" r="0.95"/><circle cx="74" cy="26.2" r="0.95"/><circle cx="74" cy="30.6" r="0.95"/></g>
+</svg>

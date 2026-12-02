@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 0 124 48">
+  <!-- Capacitive touch yarn: a round gold electrode with a guard ring round it, and the small chip that reads it. -->
+  <rect x="16" y="10" width="64" height="28" rx="3" fill="#E0A340"/>
+  <path d="M22 17.4H27M22 21.8H27M22 26.2H27M22 30.6H27M70 17.4H74M70 21.8H74M70 26.2H74M70 30.6H74M33 24H39" stroke="#C98A2B" stroke-width="0.9" fill="none"/>
+  <g fill="#F3D58A">
+    <rect x="18" y="16" width="4" height="2.8" rx="0.5"/><rect x="18" y="20.4" width="4" height="2.8" rx="0.5"/>
+    <rect x="18" y="24.8" width="4" height="2.8" rx="0.5"/><rect x="18" y="29.2" width="4" height="2.8" rx="0.5"/>
+    <rect x="74" y="16" width="4" height="2.8" rx="0.5"/><rect x="74" y="20.4" width="4" height="2.8" rx="0.5"/>
+    <rect x="74" y="24.8" width="4" height="2.8" rx="0.5"/><rect x="74" y="29.2" width="4" height="2.8" rx="0.5"/>
+  </g>
+  <!-- The chip that reads the electrode. -->
+  <rect x="27" y="20.6" width="6" height="6.8" rx="0.6" fill="#2B2F36"/>
+  <circle cx="28.4" cy="22" r="0.6" fill="#6B7280"/>
+  <!-- The guard ring, open where the trace comes in, and the electrode. -->
+  <path d="M40.4 20.2A12.4 12.4 0 1 1 40.4 27.8" stroke="#F7DC86" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <circle cx="52" cy="24" r="9.6" fill="#B8811F"/>
+  <circle cx="52" cy="24" r="8.8" fill="#F7DC86"/>
+  <!-- The yarn: a strand from each pad of the bus, soldered on it, and the strands as one twisted yarn. {c} is the colour of the
+       yarn type. Made by tools/icons/yarn_strands.py from the places of the pads. -->
+  <g fill="none" stroke="{c}" stroke-linecap="round">
+    <path d="M20 17.4H14.5C10 17.4 9 24 4.5 24M20 21.8H14.5C10 21.8 9 24 4.5 24M20 26.2H14.5C10 26.2 9 24 4.5 24M20 30.6H14.5C10 30.6 9 24 4.5 24" stroke-width="1.1"/>
+    <path d="M5.1 24H-14" stroke-width="2.4"/>
+    <path d="M76 17.4H81.5C86 17.4 87 24 91.5 24M76 21.8H81.5C86 21.8 87 24 91.5 24M76 26.2H81.5C86 26.2 87 24 91.5 24M76 30.6H81.5C86 30.6 87 24 91.5 24" stroke-width="1.1"/>
+    <path d="M90.9 24H110" stroke-width="2.4"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="0.26"><path d="M-0 25L1.8 23M-3.6 25L-1.8 23M-7.2 25L-5.4 23M-10.8 25L-9 23M94.2 25L96 23M97.8 25L99.6 23M101.4 25L103.2 23M105 25L106.8 23"/></g>
+  <g fill="#D9DDE3"><circle cx="20" cy="17.4" r="0.95"/><circle cx="20" cy="21.8" r="0.95"/><circle cx="20" cy="26.2" r="0.95"/><circle cx="20" cy="30.6" r="0.95"/><circle cx="76" cy="17.4" r="0.95"/><circle cx="76" cy="21.8" r="0.95"/><circle cx="76" cy="26.2" r="0.95"/><circle cx="76" cy="30.6" r="0.95"/></g>
+</svg>

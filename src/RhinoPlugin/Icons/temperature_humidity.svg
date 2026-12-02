@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 0 124 48">
+  <!-- Temperature and humidity yarn: a sensor whose package has a round opening to the air, covered by a white membrane. -->
+  <rect x="22" y="14" width="52" height="20" rx="2.5" fill="#E0A340"/>
+  <path d="M28 17.4H40M28 21.8H40M28 26.2H40M28 30.6H40M56 17.4H68M56 21.8H68M56 26.2H68M56 30.6H68" stroke="#C98A2B" stroke-width="0.9" fill="none"/>
+  <g fill="#F3D58A">
+    <rect x="24" y="16" width="4" height="2.8" rx="0.5"/><rect x="24" y="20.4" width="4" height="2.8" rx="0.5"/>
+    <rect x="24" y="24.8" width="4" height="2.8" rx="0.5"/><rect x="24" y="29.2" width="4" height="2.8" rx="0.5"/>
+    <rect x="68" y="16" width="4" height="2.8" rx="0.5"/><rect x="68" y="20.4" width="4" height="2.8" rx="0.5"/>
+    <rect x="68" y="24.8" width="4" height="2.8" rx="0.5"/><rect x="68" y="29.2" width="4" height="2.8" rx="0.5"/>
+  </g>
+  <!-- A capacitor next to the sensor. -->
+  <rect x="59" y="22.6" width="6" height="2.8" fill="#C9CED6"/><rect x="60.3" y="22.6" width="3.4" height="2.8" fill="#C7A27A"/>
+  <!-- The sensor's pads, two on each side. -->
+  <g fill="#C9CED6">
+    <rect x="39.6" y="19.4" width="1.8" height="2.8"/><rect x="39.6" y="25.8" width="1.8" height="2.8"/>
+    <rect x="54.6" y="19.4" width="1.8" height="2.8"/><rect x="54.6" y="25.8" width="1.8" height="2.8"/>
+  </g>
+  <!-- The package, the metal rim of its opening, and the membrane. -->
+  <rect x="41" y="17" width="14" height="14" rx="1.2" fill="#2B2F36"/>
+  <circle cx="43.2" cy="19.2" r="0.8" fill="#6B7280"/>
+  <circle cx="48.4" cy="24.4" r="4.6" fill="#AEB4BF"/>
+  <circle cx="48.4" cy="24.4" r="3.5" fill="#F4F1EA"/>
+  <g fill="#D6D1C4">
+    <circle cx="47.2" cy="23.4" r="0.45"/><circle cx="49.6" cy="23.4" r="0.45"/><circle cx="48.4" cy="25.6" r="0.45"/>
+    <circle cx="46.6" cy="25.2" r="0.45"/><circle cx="50.2" cy="25.2" r="0.45"/>
+  </g>
+  <!-- The yarn: a strand from each pad of the bus, soldered on it, and the strands as one twisted yarn. {c} is the colour of the
+       yarn type. Made by tools/icons/yarn_strands.py from the places of the pads. -->
+  <g fill="none" stroke="{c}" stroke-linecap="round">
+    <path d="M26 17.4H20.5C16 17.4 15 24 10.5 24M26 21.8H20.5C16 21.8 15 24 10.5 24M26 26.2H20.5C16 26.2 15 24 10.5 24M26 30.6H20.5C16 30.6 15 24 10.5 24" stroke-width="1.1"/>
+    <path d="M11.1 24H-14" stroke-width="2.4"/>
+    <path d="M70 17.4H75.5C80 17.4 81 24 85.5 24M70 21.8H75.5C80 21.8 81 24 85.5 24M70 26.2H75.5C80 26.2 81 24 85.5 24M70 30.6H75.5C80 30.6 81 24 85.5 24" stroke-width="1.1"/>
+    <path d="M84.9 24H110" stroke-width="2.4"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="0.26"><path d="M6 25L7.8 23M2.4 25L4.2 23M-1.2 25L0.6 23M-4.8 25L-3 23M-8.4 25L-6.6 23M-12 25L-10.2 23M88.2 25L90 23M91.8 25L93.6 23M95.4 25L97.2 23M99 25L100.8 23M102.6 25L104.4 23M106.2 25L108 23"/></g>
+  <g fill="#D9DDE3"><circle cx="26" cy="17.4" r="0.95"/><circle cx="26" cy="21.8" r="0.95"/><circle cx="26" cy="26.2" r="0.95"/><circle cx="26" cy="30.6" r="0.95"/><circle cx="70" cy="17.4" r="0.95"/><circle cx="70" cy="21.8" r="0.95"/><circle cx="70" cy="26.2" r="0.95"/><circle cx="70" cy="30.6" r="0.95"/></g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 0 124 48">
+  <!-- Battery yarn: a lithium polymer pouch cell with its two tabs and its protection circuit. -->
+  <!-- The protection circuit, a small board at the end of the cell. -->
+  <rect x="70" y="13" width="12" height="22" rx="1.5" fill="#E0A340"/>
+  <g fill="#F3D58A">
+    <rect x="78" y="15.2" width="2.8" height="2.6" rx="0.5"/><rect x="78" y="20" width="2.8" height="2.6" rx="0.5"/>
+    <rect x="78" y="25.4" width="2.8" height="2.6" rx="0.5"/><rect x="78" y="30.2" width="2.8" height="2.6" rx="0.5"/>
+  </g>
+  <rect x="72" y="21" width="4.4" height="6" rx="0.6" fill="#2B2F36"/>
+  <!-- The two tabs, from the cell onto the board. -->
+  <rect x="64" y="16" width="9" height="3.6" fill="#D9DDE3"/><rect x="64" y="28.4" width="9" height="3.6" fill="#D9DDE3"/>
+  <!-- The cell: a foil pouch, sealed along one end, with a band of tape at the other. -->
+  <rect x="14" y="12" width="52" height="24" rx="3" fill="#C2C8D1"/>
+  <rect x="14" y="12" width="5" height="24" rx="2.5" fill="#A9B0BB"/>
+  <rect x="57" y="12" width="6" height="24" fill="#E0A340"/>
+  <rect x="25" y="20.4" width="22" height="1.3" fill="#A9B0BB"/><rect x="25" y="24" width="15" height="1.3" fill="#A9B0BB"/><rect x="25" y="27.6" width="18" height="1.3" fill="#A9B0BB"/>
+  <!-- Plus and minus, next to the tabs. -->
+  <path d="M51 17.8H54.6M52.8 16V19.6M51 30.2H54.6" stroke="#6B7280" stroke-width="0.9" fill="none"/>
+  <!-- The yarn: a strand from each pad of the bus, soldered on it, and the strands as one twisted yarn. {c} is the colour of the
+       yarn type. Made by tools/icons/yarn_strands.py from the places of the pads. -->
+  <g fill="none" stroke="{c}" stroke-linecap="round">
+    <path d="M79.4 16.5H83.5C88 16.5 89 24 93.5 24M79.4 21.3H83.5C88 21.3 89 24 93.5 24M79.4 26.7H83.5C88 26.7 89 24 93.5 24M79.4 31.5H83.5C88 31.5 89 24 93.5 24" stroke-width="1.1"/>
+    <path d="M92.9 24H110" stroke-width="2.4"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="0.26"><path d="M96.2 25L98 23M99.8 25L101.6 23M103.4 25L105.2 23M107 25L108.8 23"/></g>
+  <g fill="#D9DDE3"><circle cx="79.4" cy="16.5" r="0.95"/><circle cx="79.4" cy="21.3" r="0.95"/><circle cx="79.4" cy="26.7" r="0.95"/><circle cx="79.4" cy="31.5" r="0.95"/></g>
+</svg>

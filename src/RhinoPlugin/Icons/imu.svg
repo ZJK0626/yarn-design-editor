@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 0 124 48">
+  <!-- IMU yarn: a small land grid package, and its three axes printed on the flexible circuit beside it. -->
+  <rect x="22" y="14" width="52" height="20" rx="2.5" fill="#E0A340"/>
+  <path d="M28 17.4H37M28 21.8H37M28 26.2H37M28 30.6H37" stroke="#C98A2B" stroke-width="0.9" fill="none"/>
+  <g fill="#F3D58A">
+    <rect x="24" y="16" width="4" height="2.8" rx="0.5"/><rect x="24" y="20.4" width="4" height="2.8" rx="0.5"/>
+    <rect x="24" y="24.8" width="4" height="2.8" rx="0.5"/><rect x="24" y="29.2" width="4" height="2.8" rx="0.5"/>
+    <rect x="68" y="16" width="4" height="2.8" rx="0.5"/><rect x="68" y="20.4" width="4" height="2.8" rx="0.5"/>
+    <rect x="68" y="24.8" width="4" height="2.8" rx="0.5"/><rect x="68" y="29.2" width="4" height="2.8" rx="0.5"/>
+  </g>
+  <!-- The pads that show at the edges of the package. -->
+  <g fill="#C9CED6">
+    <rect x="39.4" y="17.2" width="1.4" height="1.4"/><rect x="42.4" y="17.2" width="1.4" height="1.4"/><rect x="45.4" y="17.2" width="1.4" height="1.4"/><rect x="48.4" y="17.2" width="1.4" height="1.4"/>
+    <rect x="39.4" y="29.4" width="1.4" height="1.4"/><rect x="42.4" y="29.4" width="1.4" height="1.4"/><rect x="45.4" y="29.4" width="1.4" height="1.4"/><rect x="48.4" y="29.4" width="1.4" height="1.4"/>
+    <rect x="36.8" y="20.6" width="1.4" height="1.4"/><rect x="36.8" y="23.3" width="1.4" height="1.4"/><rect x="36.8" y="26" width="1.4" height="1.4"/>
+    <rect x="51" y="20.6" width="1.4" height="1.4"/><rect x="51" y="23.3" width="1.4" height="1.4"/><rect x="51" y="26" width="1.4" height="1.4"/>
+  </g>
+  <rect x="38" y="18" width="13" height="12" rx="1" fill="#2B2F36"/>
+  <circle cx="40.4" cy="20.4" r="0.9" fill="#6B7280"/>
+  <rect x="42.6" y="22.6" width="6" height="0.9" fill="#4B5563"/><rect x="42.6" y="24.8" width="4" height="0.9" fill="#4B5563"/>
+  <!-- The axes, printed in white: X to the right, Y up, and Z out of the board, a circle with a dot. -->
+  <g stroke="#FFF7E6" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M57.5 29.5H65.5M63.6 27.8L65.5 29.5L63.6 31.2"/>
+    <path d="M57.5 29.5V19.5M55.8 21.4L57.5 19.5L59.2 21.4"/>
+    <circle cx="57.5" cy="29.5" r="1.9" fill="#E0A340"/>
+  </g>
+  <circle cx="57.5" cy="29.5" r="0.7" fill="#FFF7E6"/>
+  <!-- The yarn: a strand from each pad of the bus, soldered on it, and the strands as one twisted yarn. {c} is the colour of the
+       yarn type. Made by tools/icons/yarn_strands.py from the places of the pads. -->
+  <g fill="none" stroke="{c}" stroke-linecap="round">
+    <path d="M26 17.4H20.5C16 17.4 15 24 10.5 24M26 21.8H20.5C16 21.8 15 24 10.5 24M26 26.2H20.5C16 26.2 15 24 10.5 24M26 30.6H20.5C16 30.6 15 24 10.5 24" stroke-width="1.1"/>
+    <path d="M11.1 24H-14" stroke-width="2.4"/>
+    <path d="M70 17.4H75.5C80 17.4 81 24 85.5 24M70 21.8H75.5C80 21.8 81 24 85.5 24M70 26.2H75.5C80 26.2 81 24 85.5 24M70 30.6H75.5C80 30.6 81 24 85.5 24" stroke-width="1.1"/>
+    <path d="M84.9 24H110" stroke-width="2.4"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="0.26"><path d="M6 25L7.8 23M2.4 25L4.2 23M-1.2 25L0.6 23M-4.8 25L-3 23M-8.4 25L-6.6 23M-12 25L-10.2 23M88.2 25L90 23M91.8 25L93.6 23M95.4 25L97.2 23M99 25L100.8 23M102.6 25L104.4 23M106.2 25L108 23"/></g>
+  <g fill="#D9DDE3"><circle cx="26" cy="17.4" r="0.95"/><circle cx="26" cy="21.8" r="0.95"/><circle cx="26" cy="26.2" r="0.95"/><circle cx="26" cy="30.6" r="0.95"/><circle cx="70" cy="17.4" r="0.95"/><circle cx="70" cy="21.8" r="0.95"/><circle cx="70" cy="26.2" r="0.95"/><circle cx="70" cy="30.6" r="0.95"/></g>
+</svg>

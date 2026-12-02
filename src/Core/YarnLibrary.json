@@ -1,0 +1,86 @@
+{
+  "note": "Yarn types in the order of the Figma yarn library. Every value has a source. PLACEHOLDER values must be replaced with specs from the hardware team. Lengths are in millimetres along the yarn. circuitLength is the rigid FPC part, which must stay straight. circuitCenter is measured from the start of the yarn. maxStretch is the most the fabric may stretch along the yarn, in percent. circuitMaxStretch is the most the fabric under the circuit may stretch in any direction, in percent.",
+  "yarnTypes": [
+    {
+      "id": "microcontroller", "name": "Microcontroller Yarn",
+      "length": 200, "lengthSource": "Default for a yarn saved without its own length. Each placed yarn has its own length, at least 30 mm (hardware team, 2026-10-22).",
+      "circuitLength": 10, "circuitLengthSource": "Hardware team, 2026-10-22: the FPC part of a yarn is rigid and about 1 cm long.",
+      "circuitCenter": 100, "circuitCenterSource": "Middle of the yarn by default. It can be dragged along the yarn (Junke, 2026-10-22).",
+      "minBendRadius": 5, "minBendRadiusSource": "Hardware team, 2026-10-22: apart from the FPC, the yarn is four braided silicone-insulated wires (ideally 34 AWG), so it can bend to about 5 mm.",
+      "maxStretch": 10, "maxStretchSource": "Junke, 2026-10-22, after the hardware team said the yarn may not be stretchable. A working limit, not measured.",
+      "circuitMaxStretch": 10, "circuitMaxStretchSource": "Meeting of 2026-10-28: a circuit (FPC) cannot stretch at all. Junke, the same day: 10 percent, as for the whole yarn before; 2 percent left too little of the garment. A working limit."
+    },
+    {
+      "id": "led", "name": "LED Yarn",
+      "length": 200, "lengthSource": "Default for a yarn saved without its own length. Each placed yarn has its own length, at least 30 mm (hardware team, 2026-10-22).",
+      "circuitLength": 10, "circuitLengthSource": "Hardware team, 2026-10-22: the FPC part of a yarn is rigid and about 1 cm long. It replaces the value of the Circuit2Yarn paper.",
+      "circuitCenter": 100, "circuitCenterSource": "Middle of the yarn by default. It can be dragged along the yarn (Junke, 2026-10-22).",
+      "minBendRadius": 5, "minBendRadiusSource": "Hardware team, 2026-10-22: apart from the FPC, the yarn is four braided silicone-insulated wires (ideally 34 AWG), so it can bend to about 5 mm.",
+      "maxStretch": 10, "maxStretchSource": "Junke, 2026-10-22, after the hardware team said the yarn may not be stretchable. A working limit, not measured.",
+      "circuitMaxStretch": 10, "circuitMaxStretchSource": "Meeting of 2026-10-28: a circuit (FPC) cannot stretch at all. Junke, the same day: 10 percent, as for the whole yarn before; 2 percent left too little of the garment. A working limit."
+    },
+    {
+      "id": "vibrotactile", "name": "Vibrotactile Yarn",
+      "length": 200, "lengthSource": "Default for a yarn saved without its own length. Each placed yarn has its own length, at least 30 mm (hardware team, 2026-10-22).",
+      "circuitLength": 10, "circuitLengthSource": "Hardware team, 2026-10-22: the FPC part of a yarn is rigid and about 1 cm long.",
+      "circuitCenter": 100, "circuitCenterSource": "Middle of the yarn by default. It can be dragged along the yarn (Junke, 2026-10-22).",
+      "minBendRadius": 5, "minBendRadiusSource": "Hardware team, 2026-10-22: apart from the FPC, the yarn is four braided silicone-insulated wires (ideally 34 AWG), so it can bend to about 5 mm.",
+      "maxStretch": 10, "maxStretchSource": "Junke, 2026-10-22, after the hardware team said the yarn may not be stretchable. A working limit, not measured.",
+      "circuitMaxStretch": 10, "circuitMaxStretchSource": "Meeting of 2026-10-28: a circuit (FPC) cannot stretch at all. Junke, the same day: 10 percent, as for the whole yarn before; 2 percent left too little of the garment. A working limit."
+    },
+    {
+      "id": "battery", "name": "Battery Yarn",
+      "length": 200, "lengthSource": "Default for a yarn saved without its own length. Each placed yarn has its own length, at least 30 mm (hardware team, 2026-10-22).",
+      "circuitLength": 10, "circuitLengthSource": "Hardware team, 2026-10-22: the FPC part of a yarn is rigid and about 1 cm long.",
+      "circuitCenter": 100, "circuitCenterSource": "Middle of the yarn by default. It can be dragged along the yarn (Junke, 2026-10-22).",
+      "minBendRadius": 5, "minBendRadiusSource": "Hardware team, 2026-10-22: apart from the FPC, the yarn is four braided silicone-insulated wires (ideally 34 AWG), so it can bend to about 5 mm.",
+      "maxStretch": 10, "maxStretchSource": "Junke, 2026-10-22, after the hardware team said the yarn may not be stretchable. A working limit, not measured.",
+      "circuitMaxStretch": 10, "circuitMaxStretchSource": "Meeting of 2026-10-28: a circuit (FPC) cannot stretch at all. Junke, the same day: 10 percent, as for the whole yarn before; 2 percent left too little of the garment. A working limit."
+    },
+    {
+      "id": "light_sensor", "name": "Light Sensor Yarn",
+      "length": 200, "lengthSource": "Default for a yarn saved without its own length. Each placed yarn has its own length, at least 30 mm (hardware team, 2026-10-22).",
+      "circuitLength": 10, "circuitLengthSource": "Hardware team, 2026-10-22: the FPC part of a yarn is rigid and about 1 cm long.",
+      "circuitCenter": 100, "circuitCenterSource": "Middle of the yarn by default. It can be dragged along the yarn (Junke, 2026-10-22).",
+      "minBendRadius": 5, "minBendRadiusSource": "Hardware team, 2026-10-22: apart from the FPC, the yarn is four braided silicone-insulated wires (ideally 34 AWG), so it can bend to about 5 mm.",
+      "maxStretch": 10, "maxStretchSource": "Junke, 2026-10-22, after the hardware team said the yarn may not be stretchable. A working limit, not measured.",
+      "circuitMaxStretch": 10, "circuitMaxStretchSource": "Meeting of 2026-10-28: a circuit (FPC) cannot stretch at all. Junke, the same day: 10 percent, as for the whole yarn before; 2 percent left too little of the garment. A working limit."
+    },
+    {
+      "id": "temperature_humidity", "name": "Temperature/Humidity Yarn",
+      "length": 200, "lengthSource": "Default for a yarn saved without its own length. Each placed yarn has its own length, at least 30 mm (hardware team, 2026-10-22).",
+      "circuitLength": 10, "circuitLengthSource": "Hardware team, 2026-10-22: the FPC part of a yarn is rigid and about 1 cm long.",
+      "circuitCenter": 100, "circuitCenterSource": "Middle of the yarn by default. It can be dragged along the yarn (Junke, 2026-10-22).",
+      "minBendRadius": 5, "minBendRadiusSource": "Hardware team, 2026-10-22: apart from the FPC, the yarn is four braided silicone-insulated wires (ideally 34 AWG), so it can bend to about 5 mm.",
+      "maxStretch": 10, "maxStretchSource": "Junke, 2026-10-22, after the hardware team said the yarn may not be stretchable. A working limit, not measured.",
+      "circuitMaxStretch": 10, "circuitMaxStretchSource": "Meeting of 2026-10-28: a circuit (FPC) cannot stretch at all. Junke, the same day: 10 percent, as for the whole yarn before; 2 percent left too little of the garment. A working limit."
+    },
+    {
+      "id": "imu", "name": "IMU Yarn",
+      "length": 200, "lengthSource": "Default for a yarn saved without its own length. Each placed yarn has its own length, at least 30 mm (hardware team, 2026-10-22).",
+      "circuitLength": 10, "circuitLengthSource": "Hardware team, 2026-10-22: the FPC part of a yarn is rigid and about 1 cm long. It replaces the value of the Circuit2Yarn paper.",
+      "circuitCenter": 100, "circuitCenterSource": "Middle of the yarn by default. It can be dragged along the yarn (Junke, 2026-10-22).",
+      "minBendRadius": 5, "minBendRadiusSource": "Hardware team, 2026-10-22: apart from the FPC, the yarn is four braided silicone-insulated wires (ideally 34 AWG), so it can bend to about 5 mm.",
+      "maxStretch": 10, "maxStretchSource": "Junke, 2026-10-22, after the hardware team said the yarn may not be stretchable. A working limit, not measured.",
+      "circuitMaxStretch": 10, "circuitMaxStretchSource": "Meeting of 2026-10-28: a circuit (FPC) cannot stretch at all. Junke, the same day: 10 percent, as for the whole yarn before; 2 percent left too little of the garment. A working limit."
+    },
+    {
+      "id": "capacitive_touch", "name": "Capacitive Touch Yarn",
+      "length": 200, "lengthSource": "Default for a yarn saved without its own length. Each placed yarn has its own length, at least 30 mm (hardware team, 2026-10-22).",
+      "circuitLength": 10, "circuitLengthSource": "Hardware team, 2026-10-22: the FPC part of a yarn is rigid and about 1 cm long. It replaces the value of the Circuit2Yarn paper.",
+      "circuitCenter": 100, "circuitCenterSource": "Middle of the yarn by default. It can be dragged along the yarn (Junke, 2026-10-22).",
+      "minBendRadius": 5, "minBendRadiusSource": "Hardware team, 2026-10-22: apart from the FPC, the yarn is four braided silicone-insulated wires (ideally 34 AWG), so it can bend to about 5 mm.",
+      "maxStretch": 10, "maxStretchSource": "Junke, 2026-10-22, after the hardware team said the yarn may not be stretchable. A working limit, not measured.",
+      "circuitMaxStretch": 10, "circuitMaxStretchSource": "Meeting of 2026-10-28: a circuit (FPC) cannot stretch at all. Junke, the same day: 10 percent, as for the whole yarn before; 2 percent left too little of the garment. A working limit."
+    },
+    {
+      "id": "ppg", "name": "PPG Yarn",
+      "length": 200, "lengthSource": "Default for a yarn saved without its own length. Each placed yarn has its own length, at least 30 mm (hardware team, 2026-10-22).",
+      "circuitLength": 10, "circuitLengthSource": "Hardware team, 2026-10-22: the FPC part of a yarn is rigid and about 1 cm long.",
+      "circuitCenter": 100, "circuitCenterSource": "Middle of the yarn by default. It can be dragged along the yarn (Junke, 2026-10-22).",
+      "minBendRadius": 5, "minBendRadiusSource": "Hardware team, 2026-10-22: apart from the FPC, the yarn is four braided silicone-insulated wires (ideally 34 AWG), so it can bend to about 5 mm.",
+      "maxStretch": 10, "maxStretchSource": "Junke, 2026-10-22, after the hardware team said the yarn may not be stretchable. A working limit, not measured.",
+      "circuitMaxStretch": 10, "circuitMaxStretchSource": "Meeting of 2026-10-28: a circuit (FPC) cannot stretch at all. Junke, the same day: 10 percent, as for the whole yarn before; 2 percent left too little of the garment. A working limit."
+    }
+  ]
+}
