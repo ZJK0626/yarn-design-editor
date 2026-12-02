@@ -14,7 +14,7 @@ public sealed record DesignYarn(string Type, string? PanelId, IReadOnlyList<Poin
 
 public sealed record Design(IReadOnlyList<DesignPanel> Panels, IReadOnlyList<DesignYarn> Yarns);
 
-// The design file (DESIGN.md M5): the yarn instances of a design as JSON, without the garment.
+// The design file: the yarn instances of a design as JSON, without the garment.
 // Points are in the 2D pattern coordinates of CLO, in millimetres, so the file does not depend on where the
 // editor lays the flat panels out.
 public static class DesignFile
@@ -124,7 +124,7 @@ public static class DesignFile
     }
 
     // Suggests which panel of the open garment takes the yarns of each panel of the design, when the garment is not
-    // the one the design was made on (DESIGN.md M5 step 3). The user confirms or changes the suggestion.
+    // the one the design was made on. The user confirms or changes the suggestion.
     // An unchanged panel (Unchanged) comes first, then a panel with the same ID. Then the pairs most alike in name, size,
     // and place in the CLO 2D layout: the place tells a left sleeve from a right one, which have the same name and size.
     // Each garment panel is used once. The result has a garment panel ID, or null for none, for every panel of the design.
@@ -161,7 +161,7 @@ public static class DesignFile
         return result;
     }
 
-    // A yarn moved onto another panel as a whole, so its shape and length stay the same (DESIGN.md M5 step 3).
+    // A yarn moved onto another panel as a whole, so its shape and length stay the same.
     // Its start keeps its distance in millimetres from the nearer side of the panel's 2D bounding box, left or right,
     // and top or bottom. A yarn along the sleeve cap stays at the cap when the sleeve gets shorter. A first version kept
     // the start at the same fraction of the bounding box, and that put such a yarn above the short sleeve.
@@ -181,7 +181,7 @@ public static class DesignFile
         return controls.Select(c => new Point2(c.X + target.X - start.X, c.Y + target.Y - start.Y)).ToList();
     }
 
-    // Where a yarn of the design goes on panel `to` of the open garment (DESIGN.md M5 steps 2 and 3).
+    // Where a yarn of the design goes on panel `to` of the open garment.
     // On a new version of the same garment, a yarn on a panel that kept its ID keeps its pattern coordinates: CLO kept
     // the unchanged panels exactly, in the step 2 sample. A panel with another ID is a replaced panel, so its yarns
     // move with it, as on a different garment. If it is the same panel under a new ID (Unchanged), its bounding box is

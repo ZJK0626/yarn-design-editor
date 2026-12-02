@@ -9,8 +9,8 @@ public readonly record struct Point3(double X, double Y, double Z);
 // Triangles holds three vertex indices per triangle.
 public sealed record Panel(string Id, string Name, Point3[] Vertices3d, Point2[] Vertices2d, int[] Triangles)
 {
-    // The panel's 3D vertices in other poses of the garment, each with the same vertices and triangles as Vertices3d
-    // (DESIGN.md M8 step 3). Empty if the garment has one pose.
+    // The panel's 3D vertices in other poses of the garment, each with the same vertices and triangles as Vertices3d.
+    // Empty if the garment has one pose.
     public IReadOnlyList<Point3[]> OtherPoses { get; init; } = Array.Empty<Point3[]>();
 
     // The keep-out regions the user drew on this panel (meeting of 2026-10-28; Junke, 2026-11-10): closed polygons in the

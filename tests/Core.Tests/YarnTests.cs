@@ -40,7 +40,7 @@ public class YarnTests
             Assert.Equal(5, t.MinBendRadius);
             Assert.Equal(10, t.MaxStretch);
             Assert.Equal(t.Length / 2, t.CircuitCenter);
-            // Every value says where it comes from (DESIGN.md M8 step 4).
+            // Every value says where it comes from.
             Assert.All(YarnType.ValueNames, n => Assert.False(string.IsNullOrWhiteSpace(t.Sources[n])));
             Assert.All(YarnType.ValueNames, n => Assert.False(t.IsPlaceholder(n)));
         });

@@ -1,6 +1,6 @@
 namespace YarnDesignEditor.Core;
 
-// One end of a placed yarn, where the four wires of the bus come out (DESIGN.md M7): its panel, the point in the panel's
+// One end of a placed yarn, where the four wires of the bus come out: its panel, the point in the panel's
 // plane, the point on the 3D garment, and Outward, the unit direction in the panel's plane in which the yarn ends: a wire
 // leaves the end that way.
 public readonly record struct Terminal(Panel Panel, Point2 Point, Point3 Point3d, Point2 Outward);
@@ -10,7 +10,7 @@ public readonly record struct Terminal(Panel Panel, Point2 Point, Point3 Point3d
 // the microcontroller yarn, has no wire coming in, so for it only the end the bus leaves from counts.
 public readonly record struct ChainLink(int Yarn, bool Reversed);
 
-// The part of a wire on one panel, in the panel's plane (DESIGN.md M7). A wire is a list of sections in order: the first
+// The part of a wire on one panel, in the panel's plane. A wire is a list of sections in order: the first
 // starts at a terminal, each next one starts on the seam where the one before it ended, and the last ends at a terminal.
 // Points are the points of its curve. Controls are the points the user drags (M7 step 4): the turns of the routed path,
 // and points at most YarnPath.ControlSpacing apart between them. After an edit, the curve is the smooth curve through
@@ -26,7 +26,7 @@ public sealed record Obstacle(Panel Panel, IReadOnlyList<Point2> Line, double Cl
 
 public static class Wiring
 {
-    // PLACEHOLDER distance until the hardware team answers (DESIGN.md M7, question C2), in millimetres: from a wire to a
+    // PLACEHOLDER distance until the hardware team answers, in millimetres: from a wire to a
     // panel edge that is not a seam the wire may cross. A wire may cross yarns and other wires, as yarns may cross each
     // other, and keeps away only from circuits (hardware team and Junke, 2026-10-22). Before, it kept 5 mm from every yarn
     // and 3 mm from every other wire.
@@ -63,7 +63,7 @@ public static class Wiring
     // How far a jumper of a yarn group runs on past the yarn ends before it turns to the next yarn. PLACEHOLDER (C6).
     public const double JumperReach = 3;
 
-    // The jumpers of a yarn group, in the order of its yarns, and the group's two terminals (DESIGN.md, yarn groups; Junke,
+    // The jumpers of a yarn group, in the order of its yarns, and the group's two terminals (Junke,
     // 2026-10-15). Jumper i joins yarn i to yarn i + 1: at the ends of yarns 0 and 1, then at the starts of yarns 1 and 2,
     // and so on, so the bus runs through the group like a snake. A jumper leaves each yarn end along the yarn by
     // JumperReach and crosses over. The group's terminals are the start of yarn 0 and the end of the last yarn that no
@@ -110,8 +110,8 @@ public static class Wiring
 
     public static Terminal Out((Terminal Start, Terminal End) yarn, bool reversed) => reversed ? yarn.Start : yarn.End;
 
-    // The chain of the bus from yarn `first`, the microcontroller yarn, through every other yarn once (DESIGN.md M7, step
-    // 1). Each yarn carries the bus through, so it can be joined at either end. The order and the ends minimize the sum of
+    // The chain of the bus from yarn `first`, the microcontroller yarn, through every other yarn once.
+    // Each yarn carries the bus through, so it can be joined at either end. The order and the ends minimize the sum of
     // the straight 3D distances between joined terminals, an estimate of the wire lengths before they are routed. With up
     // to ExactLimit other yarns, every order is tried by dynamic programming over the sets of yarns already joined; with
     // more, the nearest terminal comes next.
@@ -208,7 +208,7 @@ public static class Wiring
     }
 
     // The curve of a wire section through its control points, given every WireStep mm, from exactly the first control
-    // point to exactly the last (DESIGN.md M7 step 4). `leave` is the Outward direction of the terminal at the first
+    // point to exactly the last. `leave` is the Outward direction of the terminal at the first
     // control point, if the section starts at a yarn's end, and `arrive` that of the terminal at the last one, if it
     // ends at one. At such an end the wire runs along the yarn first: the corner between that line and the line to the
     // next control point is rounded by a bend (a quadratic Bezier curve) from the yarn's end, round the point
@@ -245,7 +245,7 @@ public static class Wiring
         return curve;
     }
 
-    // Where a wire section edited by hand leaves its panel, or null (DESIGN.md M7 step 4). Its ends lie on the panel's
+    // Where a wire section edited by hand leaves its panel, or null. Its ends lie on the panel's
     // edge, at a terminal or a seam, so a point within SeamTolerance of the outline counts as on the panel. The clearances
     // from circuits and edges are not checked for an edited wire: the user decided where it goes.
     public static Point2? Leaves(WireSection section)
@@ -261,7 +261,7 @@ public static class Wiring
     public static Point2? InKeepOut(WireSection section) =>
         section.Panel.KeepOut.Count > 0 && section.Points.FindIndex(section.Panel.InKeepOut) is int i && i >= 0 ? section.Points[i] : null;
 
-    // The wires of a chain (DESIGN.md M7 step 3): wire i joins yarn chain[i] to yarn chain[i + 1], or is null if Route
+    // The wires of a chain: wire i joins yarn chain[i] to yarn chain[i + 1], or is null if Route
     // finds no way. The order of the yarns is the chain's. Which ends are joined is chosen here: both ends of the next
     // yarn are tried, and both ends of the microcontroller yarn for the first wire, and the wire that counts shortest is
     // kept, with SeamCrossingCost for each seam it crosses (Junke, 2026-10-15). The ends the chain chose by straight
@@ -299,7 +299,7 @@ public static class Wiring
         return wires;
     }
 
-    // The path of a wire from terminal `from` to terminal `to` (DESIGN.md M7 step 2), or null if there is none. The wire
+    // The path of a wire from terminal `from` to terminal `to`, or null if there is none. The wire
     // runs on the panels' 2D meshes and goes from panel to panel only across `seams`. It stays out of the panels' keep-out
     // regions (Panel.KeepOut), also near its terminals. It keeps each obstacle's clearance,
     // and EdgeClearance from every panel edge that is not a side of one of those seams. Within TerminalReach of its own
@@ -321,7 +321,7 @@ public static class Wiring
     public static List<WireSection>? Route(IReadOnlyList<Panel> panels, IReadOnlyList<Seam> seams, IReadOnlyList<Obstacle> obstacles, Terminal from, Terminal to)
     {
         // The obstacles a terminal lies on are the wire's own, and so are all yarns and jumpers of a yarn group one of them
-        // belongs to: a group's terminal lies among its yarns, a few mm apart (DESIGN.md, yarn groups).
+        // belongs to: a group's terminal lies among its yarns, a few mm apart.
         static bool Holds(Obstacle obstacle, Terminal terminal) =>
             terminal.Panel.Id == obstacle.Panel.Id && SeamMapping.Project(obstacle.Line, terminal.Point).Distance <= YarnPlacement.SeamTolerance;
         HashSet<string> ownGroups = obstacles.Where(o => o.Group != null && (Holds(o, from) || Holds(o, to))).Select(o => o.Group!).ToHashSet();

@@ -26,7 +26,7 @@ namespace YarnDesignEditor
         internal const string Panels3dLayerName = "Yarn Panels 3D";
         internal const string AvatarLayerName = "Yarn Avatar";
 
-        // Other poses of the garment (DESIGN.md M8 step 3). Each pose is on its own layer, named with this prefix and the
+        // Other poses of the garment. Each pose is on its own layer, named with this prefix and the
         // pose name: one 3D mesh per panel, with the panel ID in PosePanelKey, and the avatar. Every object has the pose
         // name in PoseKey. The panel meshes have no PanelIdKey, so they are not taken for the panels themselves.
         internal const string PoseLayerPrefix = "Yarn Pose ";
@@ -34,7 +34,7 @@ namespace YarnDesignEditor
         internal const string PosePanelKey = "YarnPosePanelId";
 
         // On each 2D panel mesh: how far the import moved it from its CLO 2D pattern position, as "x y" in millimetres.
-        // Design files store points in CLO pattern coordinates (DESIGN.md M5).
+        // Design files store points in CLO pattern coordinates.
         internal const string LayoutOffsetKey = "YarnLayoutOffset";
 
         // Space between the 3D model and the flat panels, in millimetres.
@@ -110,8 +110,8 @@ namespace YarnDesignEditor
                 ToolTip = "How many yarns \"Fill region\" places.",
             };
             countStepper.ValueChanged += (sender, e) => canvas.FillCount = (int)countStepper.Value;
-            // Moves the selected yarn's circuit along it to the nearest place where the fabric under it hardly stretches
-            // (DESIGN.md M8 step 5). Only when asked: the editor does not move a circuit by itself (Junke, 2026-10-28).
+            // Moves the selected yarn's circuit along it to the nearest place where the fabric under it hardly stretches.
+            // Only when asked: the editor does not move a circuit by itself (Junke, 2026-10-28).
             var fitCircuitButton = new ToolButton("Fit circuit", ToolButton.FitCircuitIcon,
                 "Move the circuit (FPC) of the selected yarn along it to the nearest place where the fabric under it stretches little enough.");
             fitCircuitButton.Click += () => canvas.FitSelectedCircuit();
@@ -143,11 +143,11 @@ namespace YarnDesignEditor
             // What the views show is switched by toggles: buttons that stay tinted while they are on.
             var seamsCheck = new ToolButton("Show seams", ToolButton.SeamsIcon, "Show which panel edges are sewn together.", toggle: true);
             seamsCheck.CheckedChanged += () => canvas.ShowSeams = seamsCheck.Checked;
-            // The order in which the bus joins the yarns, before the wires are generated (DESIGN.md M7 step 1).
+            // The order in which the bus joins the yarns, before the wires are generated.
             var connectionsCheck = new ToolButton("Show connections", ToolButton.ConnectionsIcon,
                 "Show which yarn ends the bus joins, in order from the microcontroller yarn. The dashed lines are not the wires.", toggle: true);
             connectionsCheck.CheckedChanged += () => canvas.ShowConnections = connectionsCheck.Checked;
-            // Routes the wires of the chain (DESIGN.md M7 step 3).
+            // Routes the wires of the chain.
             // The one filled button of the toolbar: after placing the yarns, this is the step that joins them.
             var wiresButton = new ToolButton("Generate wires", ToolButton.WiresIcon,
                 "Route a wire for every connection of the chain from the microcontroller yarn, in place of the wires there are. " +
@@ -172,9 +172,9 @@ namespace YarnDesignEditor
                 }
                 model.Updated += Once;
             };
-            // Colours the panels and the 3D garment by how much the fabric is stretched (DESIGN.md M8).
+            // Colours the panels and the 3D garment by how much the fabric is stretched.
             var stretchCheck = new ToolButton("Show stretch", ToolButton.StretchIcon, "Colour the panels and the 3D garment by how much the fabric is stretched.", toggle: true);
-            // The most over all poses, or the pose the 3D view shows (DESIGN.md M8 step 3).
+            // The most over all poses, or the pose the 3D view shows.
             var stretchMeasure = new DropDown
             {
                 // As wide as its shortest entries, so the View group fits in the first row; the list opens as wide as it needs.
@@ -216,7 +216,7 @@ namespace YarnDesignEditor
             ShowHint();
             canvas.HintChanged += ShowHint;
 
-            // Information about the yarn type being placed or of the selected yarn (DESIGN.md M8 step 4): its values, one
+            // Information about the yarn type being placed or of the selected yarn: its values, one
             // on a line. Where each value comes from is no longer shown (Junke, 2026-11-10: the grey lines under the
             // values were notes for the team, not for the user). The sources stay in YarnLibrary.json.
             var infoTitle = new Label { Text = "1\n2", Font = Eto.Drawing.SystemFonts.Bold(), Wrap = WrapMode.Word };
@@ -279,7 +279,7 @@ namespace YarnDesignEditor
                     assistant.Stop();
             };
 
-            // Electronic yarn library (Figma panel 05) below the 2D design space (Figma panel 04).
+            // Electronic yarn library below the 2D design space.
             // It shows two rows of tiles and scrolls if more rows are needed.
             var libraryView = new YarnLibraryView(model.YarnTypes, canvas);
             var library = new Scrollable
@@ -485,7 +485,7 @@ namespace YarnDesignEditor
         // Imports a garment exported from CLO 3D (OBJ with avatar, and pattern JSON). The user picks the OBJ; the pattern
         // JSON is found next to it. Each panel becomes two mesh objects, 3D and 2D, linked by the panel ID in user strings.
         // In a document that has a garment, the new garment replaces it and the yarns move to it as "Load design..."
-        // moves them, in one undo step (DESIGN.md, simpler CLO import). Before, the user saved the design, opened a new
+        // moves them, in one undo step. Before, the user saved the design, opened a new
         // document, imported, and loaded the design.
         static void ImportClo(RhinoDoc doc, YarnPreviewConduit model, Control owner)
         {
@@ -659,7 +659,7 @@ namespace YarnDesignEditor
             }
         }
 
-        // Routes a wire for every connection of the chain (DESIGN.md M7 step 3), each wire an obstacle for the ones after it,
+        // Routes a wire for every connection of the chain, each wire an obstacle for the ones after it,
         // and puts them in the document in place of the wires there, in one undo step. The wires keep the placeholder
         // distances of Core.Wiring from the yarns, from each other, and from the edges that are not sewn.
         static void GenerateWires(RhinoDoc doc, YarnPreviewConduit model)
@@ -675,13 +675,13 @@ namespace YarnDesignEditor
                 return;
             }
             // The yarns, and the jumpers of the yarn groups, each with its group, so a group's terminal can be reached
-            // between its yarns (DESIGN.md, yarn groups).
+            // between its yarns.
             // Wires may cross yarns and each other, and keep away only from the circuits (Junke, 2026-10-22).
             List<Obstacle> obstacles = model.Yarns2d
                 .SelectMany(y => YarnPlacement.CircuitParts(y.Check, y.Type).Where(part => part.Panel != null).Select(part => new Obstacle(part.Panel!, part.Points, YarnPlacement.CircuitWidth,
                     model.GroupOf.TryGetValue(y.Id, out var group) ? group.Group : null)))
                 .ToList();
-            // Wires edited by hand stay (DESIGN.md M7 step 4; Junke, 2026-10-28), as long as they join two yarns next to each
+            // Wires edited by hand stay (Junke, 2026-10-28), as long as they join two yarns next to each
             // other in the chain. The others are routed again.
             var kept = new List<WireSection>?[model.Chain.Count - 1];
             var dropped = new List<int>();
@@ -764,7 +764,7 @@ namespace YarnDesignEditor
         static readonly string CloExchangeFolder = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.UserProfile), "Documents", "YarnEditor");
         const string CloFolderSetting = "CloExportFolder";
 
-        // Gets the garment open in CLO (DESIGN.md, simpler CLO import; Junke, 2026-10-15). The user picks the folder for
+        // Gets the garment open in CLO (Junke, 2026-10-15). The user picks the folder for
         // the export and whether it is the garment or another pose of it. The editor writes a request and waits; in CLO the
         // user clicks the export script in the Plugin tab, which exports into the folder and answers. The garment is then
         // imported, or the pose added, as with files picked by hand. The CLO documentation shows no way for another program
@@ -887,7 +887,7 @@ namespace YarnDesignEditor
             return mesh;
         }
 
-        // Adds another pose of the open garment (DESIGN.md M8 step 3): the same garment exported from CLO with the avatar
+        // Adds another pose of the open garment: the same garment exported from CLO with the avatar
         // in another pose. Each of its panels is matched to a panel of the open garment by its 2D mesh, because CLO can
         // change IDs and order between exports. Only the 3D meshes and the avatar are kept, on a hidden layer of their
         // own; the pose is named after the folder of its OBJ file.
@@ -972,7 +972,7 @@ namespace YarnDesignEditor
             .Select(p => p with { Vertices2d = p.Vertices2d.Select(v => new Point2(v.X - offset.X, v.Y - offset.Y)).ToArray() })
             .ToList();
 
-        // Writes every yarn instance of the open garment to a design file (DESIGN.md M5).
+        // Writes every yarn instance of the open garment to a design file.
         static void SaveDesign(YarnPreviewConduit model)
         {
             if (LayoutOffset(model) is not Point2 offset)
@@ -992,7 +992,7 @@ namespace YarnDesignEditor
             model.Yarns2d.Select(y => new DesignYarn(y.Type.Id, y.Check.Panel?.Id, y.Controls.Select(c => new Point2(c.X - offset.X, c.Y - offset.Y)).ToList(), y.Type.Length, y.Type.CircuitCenter,
                 model.GroupOf.TryGetValue(y.Id, out var group) ? group.Group : null, model.GroupOf.TryGetValue(y.Id, out var member) ? member.Index : 0)).ToList());
 
-        // Adds the yarns of a design file to the open garment (DESIGN.md M5). If the garment is not the one the design was
+        // Adds the yarns of a design file to the open garment. If the garment is not the one the design was
         // made on, a dialog asks whether it is a new version of the same garment or a different garment, and which of
         // its panels takes the yarns of each panel of the design. `owner` is the control the dialog opens over.
         static void LoadDesign(RhinoDoc doc, YarnPreviewConduit model, Control owner)
@@ -1037,8 +1037,8 @@ namespace YarnDesignEditor
                 RhinoApp.WriteLine($"  Not loaded: {line}");
         }
 
-        // The yarns of `design` placed on `garment`, both in CLO pattern coordinates, with the seams a yarn may cross
-        // (DESIGN.md M5). If the garment is not the one the design was made on, a dialog titled `title` asks whether it
+        // The yarns of `design` placed on `garment`, both in CLO pattern coordinates, with the seams a yarn may cross.
+        // If the garment is not the one the design was made on, a dialog titled `title` asks whether it
         // is a new version of the same garment or a different garment, and which of its panels takes the yarns of each
         // panel of the design. Null if the user cancels. `notLoaded` gets a line for each group of yarns not placed.
         // "Load design..." and the replacing of a garment both use it.

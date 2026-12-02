@@ -1,4 +1,4 @@
-# Exports the open CLO garment for the Yarn Design Editor (DESIGN.md, simpler CLO import): the OBJ with the draped
+# Exports the open CLO garment for the Yarn Design Editor: the OBJ with the draped
 # garment and the avatar, and the pattern JSON with the outlines and seams, as OBJ.obj and pattern.json in one folder.
 #
 # Two ways to use it:
@@ -14,7 +14,7 @@
 # id and the folder, and result.json, written here with the same id, whether the export worked, and a message.
 #
 # The CLO documentation lists the fields of ImportExportOption but not what they mean or their defaults. The values set
-# below were chosen for what the editor needs (DESIGN.md Section 9) and checked on 2026-10-15 in CLO 2026.1 on the
+# below were chosen for what the editor needs and checked on 2026-10-15 in CLO 2026.1 on the
 # T-shirt of sample/clo: the export has the same 2D meshes as the manual export there, five panels, and 15 seams. The
 # script prints every option, so a later CLO version can be compared.
 #

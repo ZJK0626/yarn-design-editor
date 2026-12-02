@@ -5,7 +5,7 @@ namespace YarnDesignEditor.Core;
 
 // An entry of the yarn library. Lengths are in millimetres along the yarn.
 // CircuitCenter is measured from the start of the yarn. MaxStretch is the most the fabric under the yarn may be
-// stretched along it, in percent (DESIGN.md M8). CircuitMaxStretch is the most the fabric under its circuit (FPC) may be
+// stretched along it, in percent. CircuitMaxStretch is the most the fabric under its circuit (FPC) may be
 // stretched in any direction, in percent (meeting of 2026-10-28). Sources gives, for each value by its name in
 // YarnLibrary.json ("length", "circuitLength", "circuitCenter", "minBendRadius", "maxStretch", "circuitMaxStretch"),
 // where the value comes from. A source that starts with "PLACEHOLDER" marks a value to be replaced by the hardware team's.
@@ -359,7 +359,7 @@ public static class YarnPath
         }
     }
 
-    // Control points of a yarn from `start` toward `toward` that stays on the garment (DESIGN.md M3 and M6). It runs
+    // Control points of a yarn from `start` toward `toward` that stays on the garment. It runs
     // straight and crosses every seam it reaches onto the panel sewn there. Where it comes closer than EdgeMargin to an
     // edge that is not sewn, it turns and follows that edge as in AlongEdge for the rest of its length, the way that
     // keeps it going forward, so it bends as little as it can. The bend is rounded. If the straight yarn stays clear
@@ -597,7 +597,7 @@ public static class YarnPath
     }
 
     // Where to aim a straight yarn from `start` on panel `from` so that it crosses seams toward `end` on another panel
-    // `to` (DESIGN.md M6). Every chain of up to three seams from `from` to `to` is tried. Along a chain, `to` is laid
+    // `to`. Every chain of up to three seams from `from` to `to` is tried. Along a chain, `to` is laid
     // into the plane of `from` across each seam, turned about the crossing point as in YarnPlacement.Trace, and the
     // crossing points are moved to where the straight line to the laid end point meets each seam, until they settle.
     // A chain where this works aims the yarn through `end`, with Miss 0.
@@ -994,7 +994,7 @@ public static class YarnPath
 
 // Maps points of one plane to another: (x, y) goes to (Xx x + Yx y + Dx, Xy x + Yy y + Dy).
 // A yarn's control points are in the plane of the panel it starts on. The part of the yarn past a seam lies on another
-// panel, and a Transform2 maps it from the yarn's plane to that panel's plane (DESIGN.md M6).
+// panel, and a Transform2 maps it from the yarn's plane to that panel's plane.
 public readonly record struct Transform2(double Xx, double Xy, double Yx, double Yy, double Dx, double Dy)
 {
     public static readonly Transform2 Identity = new(1, 0, 0, 1, 0, 0);
@@ -1110,9 +1110,9 @@ public static class YarnPlacement
         return seams.Where(s => !bands.Contains(s.A.PanelId) && !bands.Contains(s.B.PanelId)).ToList();
     }
 
-    // Checks every rule for a yarn on the garment: it leaves a panel only through a seam (DESIGN.md M6), it is long
+    // Checks every rule for a yarn on the garment: it leaves a panel only through a seam, it is long
     // enough, no bend is sharper than the yarn allows, the fabric under its circuit (FPC) hardly stretches, and the fabric
-    // under it is not stretched along it more than the yarn allows (DESIGN.md M8). A yarn that breaks a rule is kept,
+    // under it is not stretched along it more than the yarn allows. A yarn that breaks a rule is kept,
     // with a warning.
     // `seams` are the seams the yarn may cross. Without them, the yarn must lie inside the panel it starts on.
     // A yarn that ends on the panel it starts on, in that panel's plane, crosses no seam, as when it is placed with its
@@ -1417,7 +1417,7 @@ public static class YarnPlacement
         return result;
     }
 
-    // Follows a path in its own plane from the start panel across seams (DESIGN.md M6). Where the path leaves a panel
+    // Follows a path in its own plane from the start panel across seams. Where the path leaves a panel
     // through a seam side, it continues on the panel sewn there: the point sewn to the crossing point is found by
     // SeamMapping.Across, and the new panel is turned about it so the seam runs the same way on both sides and the
     // yarn keeps its angle to the seam. Returns the sections, and the point where the path leaves a panel at an edge

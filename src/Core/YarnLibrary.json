@@ -1,5 +1,5 @@
 {
-  "note": "Yarn types in the order of the Figma yarn library. Every value has a source. PLACEHOLDER values must be replaced with specs from the hardware team. Lengths are in millimetres along the yarn. circuitLength is the rigid FPC part, which must stay straight. circuitCenter is measured from the start of the yarn. maxStretch is the most the fabric may stretch along the yarn, in percent. circuitMaxStretch is the most the fabric under the circuit may stretch in any direction, in percent.",
+  "note": "The yarn types, in the order the library shows them. Every value has a source. PLACEHOLDER values must be replaced with specs from the hardware team. Lengths are in millimetres along the yarn. circuitLength is the rigid FPC part, which must stay straight. circuitCenter is measured from the start of the yarn. maxStretch is the most the fabric may stretch along the yarn, in percent. circuitMaxStretch is the most the fabric under the circuit may stretch in any direction, in percent.",
   "yarnTypes": [
     {
       "id": "microcontroller", "name": "Microcontroller Yarn",

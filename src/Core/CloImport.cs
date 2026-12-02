@@ -3,13 +3,13 @@ using System.Text.Json;
 
 namespace YarnDesignEditor.Core;
 
-// Reads a garment exported from CLO 3D. The file format is described in DESIGN.md Section 9.
+// Reads a garment exported from CLO 3D.
 // Coordinates stay as CLO writes them: millimetres, Y up in 3D.
 public static class CloImport
 {
     // The pattern JSON files in the folder of an OBJ export: the .json files there whose top level has a PatternList, as
     // pattern_api.ExportPatternJSON writes it. A design file or any other JSON file in the folder is not one. Sorted by
-    // path. The import picks the pattern JSON this way, so the user picks only the OBJ (DESIGN.md Section 9).
+    // path. The import picks the pattern JSON this way, so the user picks only the OBJ.
     public static List<string> PatternJsonBeside(string objPath)
     {
         var found = new List<string>();
@@ -143,7 +143,7 @@ public static class CloImport
         }
 
         // Seam pairs. LengthParam is a fraction of the whole outline perimeter of a piece, measured from the first
-        // point of LineList[0] along LineList, and each side runs from fStart to fEnd (DESIGN.md Section 9).
+        // point of LineList[0] along LineList, and each side runs from fStart to fEnd.
         // A side is cut from the JSON outline, resampled every millimetre, and moved onto the nearest point of the
         // boundary of the panel's 2D mesh, which lies within half a millimetre of the outline.
         Dictionary<string, Panel> panelById = panels.ToDictionary(pn => pn.Id);

@@ -33,13 +33,13 @@ namespace YarnDesignEditor
         // invariant culture). The user drags it along the yarn (Junke, 2026-10-22).
         public const string YarnCircuitCenterKey = "YarnCircuitCenter";
 
-        // Wires (DESIGN.md M7 step 3): one polyline per section on this hidden layer, with the wire's number in WireKey,
+        // Wires: one polyline per section on this hidden layer, with the wire's number in WireKey,
         // the section's order in WireSectionKey, and the panel ID in YarnEditorPanel.PanelIdKey. Wire n joins yarn
         // Chain[n - 1] to yarn Chain[n].
         public const string WiresLayerName = "Yarn Wires 2D";
         public const string WireKey = "YarnWire";
         public const string WireSectionKey = "YarnWireSection";
-        // The control points of a section (DESIGN.md M7 step 4), as "x y" pairs joined by ";", and "1" on every section of
+        // The control points of a section, as "x y" pairs joined by ";", and "1" on every section of
         // a wire the user has edited, which "Generate wires" keeps.
         public const string WireControlsKey = "YarnWireControls";
         public const string WireEditedKey = "YarnWireEdited";
@@ -65,7 +65,7 @@ namespace YarnDesignEditor
 
         // One colour per yarn type, so the types can be told apart in the canvas, the 3D view, and the library.
         // Red is left out: it means a problem. Blue is left out: it means a selection.
-        // Which stretch the "Show stretch" control shows (DESIGN.md M8): the largest principal stretch, the change of area,
+        // Which stretch the "Show stretch" control shows: the largest principal stretch, the change of area,
         // or where a circuit (FPC) may not go.
         public enum StretchMeasure { Largest, Area, Circuit }
 
@@ -135,7 +135,7 @@ namespace YarnDesignEditor
         public (double Largest, double Area)[] StretchOf(Core.Panel panel) =>
             stretchAllPoses ? Stretch.MostOverPoses(panel) : Stretch.OfTriangles(InShownPose(panel) with { OtherPoses = Array.Empty<Point3[]>() });
 
-        // The names of the poses added to the garment (DESIGN.md M8 step 3), in the order of Core.Panel.OtherPoses.
+        // The names of the poses added to the garment, in the order of Core.Panel.OtherPoses.
         public List<string> PoseNames { get; private set; } = new List<string>();
 
         // The pose the 3D view shows, or null for the garment as imported. The 3D view shows a pose by showing its layer
@@ -264,7 +264,7 @@ namespace YarnDesignEditor
         // Yarn instances in 2D with the result of their check, for the canvas.
         public List<(Guid Id, YarnType Type, List<Point2> Controls, YarnCheck Check)> Yarns2d { get; private set; } = new List<(Guid, YarnType, List<Point2>, YarnCheck)>();
 
-        // The bus (DESIGN.md M7): the yarns that start on a panel, with their terminals, and the chain from the one
+        // The bus: the yarns that start on a panel, with their terminals, and the chain from the one
         // microcontroller yarn, as indexes into Bus. The chain is empty without exactly one microcontroller yarn. BusNote
         // says why there is no chain, or how many yarns are left out, or is null.
         public List<(Guid Id, YarnType Type, (Terminal Start, Terminal End) Ends)> Bus { get; private set; } = new List<(Guid, YarnType, (Terminal, Terminal))>();
@@ -748,7 +748,7 @@ namespace YarnDesignEditor
             return lines;
         }
 
-        // A wire in 3D (DESIGN.md M7 step 3), thinner than a yarn and dark. Its 2D sections are straight between a few
+        // A wire in 3D, thinner than a yarn and dark. Its 2D sections are straight between a few
         // points, so they are sampled every 2 mm first; the 3D line between points far apart would cut through the garment.
         Yarn3d BuildWire(List<WireSection> wire)
         {
@@ -769,7 +769,7 @@ namespace YarnDesignEditor
         }
 
         // Maps a checked yarn to 3D. The part of the yarn that runs off its panel cannot be mapped and is left out.
-        // Each part is drawn on its panel in the shown pose (DESIGN.md M8 step 3): the panels share their triangles in every pose.
+        // Each part is drawn on its panel in the shown pose: the panels share their triangles in every pose.
         Yarn3d Build(List<Core.Panel> panels, YarnType type, YarnCheck check)
         {
             var lines = new List<(Point3d[], int)>();
@@ -785,7 +785,7 @@ namespace YarnDesignEditor
                 lines.AddRange(mapped.Select(line => (line, thickness)));
             }
 
-            // Each part of the yarn on the panel it lies on (DESIGN.md M6), with the circuit part thicker.
+            // Each part of the yarn on the panel it lies on, with the circuit part thicker.
             foreach (YarnSection section in check.Sections.Where(sec => sec.Panel != null))
                 Add(section.Panel!, section.Points, 3);
             foreach ((Core.Panel? panel, List<Point2> part) in YarnPlacement.CircuitParts(check, type).Where(part => part.Panel != null))

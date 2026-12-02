@@ -6,7 +6,7 @@ using YarnDesignEditor.Core;
 
 namespace YarnDesignEditor
 {
-    // Electronic yarn library (Figma panel 05), drawn as a grid of cards.
+    // Electronic yarn library, drawn as a grid of cards.
     // Each card shows a picture of the yarn with its component, its number and name, and the length of its circuit.
     // Click a yarn to place it on the canvas, or drag it onto the canvas.
     //

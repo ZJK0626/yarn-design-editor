@@ -1,6 +1,6 @@
 namespace YarnDesignEditor.Core;
 
-// Other poses of a garment (DESIGN.md M8 step 3): the same garment exported from CLO with the avatar in another pose.
+// Other poses of a garment: the same garment exported from CLO with the avatar in another pose.
 // Every panel then has the same vertices, triangles, and 2D positions, and only its 3D vertices differ.
 public static class Pose
 {

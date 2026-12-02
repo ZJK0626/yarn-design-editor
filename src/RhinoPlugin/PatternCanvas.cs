@@ -11,14 +11,14 @@ using YarnDesignEditor.Core;
 
 namespace YarnDesignEditor
 {
-    // The 2D design space (Figma panel 04). Shows the flat panels and the yarn instances, and places and edits yarns.
+    // The 2D design space. Shows the flat panels and the yarn instances, and places and edits yarns.
     // A yarn instance is a polyline of control points on the hidden "Yarn Instances 2D" layer. The yarn is the smooth
     // curve through them, cut to the yarn length (Core.YarnPath). All edits go through the document with an undo
     // record, and the canvas redraws from YarnPreviewConduit.Updated.
     //
     // Every yarn is drawn in the colour of its type (YarnPreviewConduit.TypeColors), the same colour as in the 3D view
     // and the library. It is checked by Core.YarnPlacement.Check: it leaves a panel only through a seam, it is long
-    // enough, and no bend is sharper than the yarn allows. A yarn that crosses a seam (DESIGN.md M6) is drawn on each
+    // enough, and no bend is sharper than the yarn allows. A yarn that crosses a seam is drawn on each
     // panel it lies on, with the whole yarn dashed around it, and each control point shows on the panel of its part. A yarn with a problem gets a red outline and a red "!" marker next to the
     // problem, and is still saved. Moving the mouse over a marker shows the problem. While a yarn is placed or dragged, the 3D view
     // shows it live through YarnPreviewConduit.ShowLive.
@@ -50,7 +50,7 @@ namespace YarnDesignEditor
     // Clicking a panel where there is no yarn highlights it here and its part of the 3D garment in the viewport.
     // Clicking outside the panels or Esc clears it.
     //
-    // Seams (DESIGN.md M4) are drawn along the panel edges when ShowSeams is on (off by default). Both sides of a
+    // Seams are drawn along the panel edges when ShowSeams is on (off by default). Both sides of a
     // seam share a colour and a number. Moving the mouse over a seam highlights both sides and says which panels it joins.
     public class PatternCanvas : Drawable
     {
@@ -188,7 +188,7 @@ namespace YarnDesignEditor
         // Selecting and editing an existing yarn. dragPoint is the index of the dragged control point, or -1 when
         // the whole yarn is dragged.
         Guid? selected;
-        // The selected wire (DESIGN.md M7 step 4), by number, and while one of its control points is dragged, the section
+        // The selected wire, by number, and while one of its control points is dragged, the section
         // and the point, and the wire as it is being changed.
         int? selectedWire;
         int wireDragSection = -1, wireDragPoint = -1;
@@ -197,7 +197,7 @@ namespace YarnDesignEditor
         int dragPoint;
         Point2 dragAnchor;
 
-        // Maps the dragged yarn's own plane to the plane of the panel where the drag started (DESIGN.md M6).
+        // Maps the dragged yarn's own plane to the plane of the panel where the drag started.
         Transform2 dragMap;
 
         // True while the circuit of the selected yarn is dragged along it; editType is the yarn's type with the circuit
@@ -374,7 +374,7 @@ namespace YarnDesignEditor
             }
         }
 
-        // "Show connections" (DESIGN.md M7 step 1): the terminals of the yarns and the chain of the bus, which the model
+        // "Show connections": the terminals of the yarns and the chain of the bus, which the model
         // works out again whenever the yarns change.
         bool showConnections;
         static readonly Color ConnectionColor = Color.FromArgb(50, 50, 50, 255);
@@ -510,7 +510,7 @@ namespace YarnDesignEditor
             FocusChanged?.Invoke();
         }
 
-        // The yarn type to show information about (DESIGN.md M8 step 4): the one being placed, or else the type of the
+        // The yarn type to show information about: the one being placed, or else the type of the
         // selected yarn, or null.
         public YarnType? FocusType => placeType ?? placing ?? (selected == null ? null : model.Yarns2d.Find(y => y.Id == selected).Type);
 
@@ -654,7 +654,7 @@ namespace YarnDesignEditor
         }
 
         // Moves the circuit (FPC) of the selected yarn along it to the nearest place where the fabric under it stretches no
-        // more than the yarn allows (DESIGN.md M8 step 5). The user asks for it with "Fit circuit"; the editor does not move
+        // more than the yarn allows. The user asks for it with "Fit circuit"; the editor does not move
         // a circuit by itself (Junke, 2026-10-28). The yarn itself does not move. One undo step.
         public void FitSelectedCircuit()
         {
@@ -869,7 +869,7 @@ namespace YarnDesignEditor
             else if (placing != null && placeCheck != null && placeControls != null)
                 checks.Add(placeCheck);
             var problems = checks.Where(c => c.Where != null).Select(c => (Where: c.Where!.Value, Problem: c.Problem!)).ToList();
-            // Wires edited by hand that leave their panel (DESIGN.md M7 step 4).
+            // Wires edited by hand that leave their panel.
             // Any wire that goes into a keep-out region: one edited by hand, or routed before the region was drawn.
             foreach ((int number, List<WireSection> sections) in model.Wires)
                 foreach (WireSection section in number == selectedWire && editWire != null ? editWire : sections)
@@ -924,7 +924,7 @@ namespace YarnDesignEditor
             ShowHint(sections.Any(s => Wiring.Leaves(s) != null) ? $"Warning: {WireLeavesProblem}" : WireSelectedHint);
         }
 
-        // Where the control points of a yarn show: each on the panel of the part of the yarn it lies in (DESIGN.md M6).
+        // Where the control points of a yarn show: each on the panel of the part of the yarn it lies in.
         List<PointF> ControlsOnScreen(YarnCheck check, List<Point2> controls) =>
             YarnPlacement.ControlSections(check, controls).Zip(controls, (section, c) => ToScreen(section.Transform.Apply(c))).ToList();
 
@@ -1033,7 +1033,7 @@ namespace YarnDesignEditor
             Graphics g = e.Graphics;
             DrawGrid(g);
             g.AntiAlias = true;
-            // With "Show stretch" on, the panels are coloured by stretch instead of filled white (DESIGN.md M8).
+            // With "Show stretch" on, the panels are coloured by stretch instead of filled white.
             if (model.ShowStretch == null || model.Panels.Count == 0)
                 foreach ((string panelId, Point3d[] outline) in model.Outlines2d)
                 {
@@ -1114,7 +1114,7 @@ namespace YarnDesignEditor
                 }
             }
 
-            // The wires (DESIGN.md M7 step 3), under the yarns they come out of.
+            // The wires, under the yarns they come out of.
             System.Drawing.Color wireColor = YarnPreviewConduit.WireColor;
             // After "Generate wires", each wire is drawn in from its start (RevealWires).
             double shown = revealStart == null ? 1 : 1 - Math.Pow(1 - Math.Clamp((clock.Elapsed.TotalSeconds - revealStart.Value) / RevealSeconds, 0, 1), 3);
@@ -1141,7 +1141,7 @@ namespace YarnDesignEditor
                 foreach ((string _, WireSection jumper) in model.Jumpers)
                     g.DrawLines(wirePen, jumper.Points.Select(ToScreen));
             }
-            // The selected wire (DESIGN.md M7 step 4): blue, with its control points; the ends of each section, which stay,
+            // The selected wire: blue, with its control points; the ends of each section, which stay,
             // are drawn grey.
             if (selectedWire != null && model.Wires.Find(w => w.Number == selectedWire).Sections is { } shownWire)
             {
@@ -1243,7 +1243,7 @@ namespace YarnDesignEditor
 
         // The terminals of the yarns as small rings, a dashed line for each connection of the chain, and each yarn's place
         // in the chain next to the terminal the bus comes in at (the first yarn, where it leaves). The lines are straight:
-        // they show which ends are joined, not where the wires will run (DESIGN.md M7 step 1).
+        // they show which ends are joined, not where the wires will run.
         void DrawConnections(Graphics g, Eto.Drawing.Font font)
         {
             List<ChainLink> chain = model.Chain;
@@ -1532,7 +1532,7 @@ namespace YarnDesignEditor
                 return;
             }
 
-            // A control point of the selected wire first (DESIGN.md M7 step 4). The ends of each section stay where they are.
+            // A control point of the selected wire first. The ends of each section stay where they are.
             if (selectedWire != null && model.Wires.Find(w => w.Number == selectedWire).Sections is { } wireSections)
             {
                 for (int s = 0; s < wireSections.Count && wireDragSection < 0; s++)
@@ -1587,7 +1587,7 @@ namespace YarnDesignEditor
                 editCheck = current.Check;
                 editType = current.Type;
             }
-            // A click on a wire, not on a yarn, selects the wire (DESIGN.md M7 step 4).
+            // A click on a wire, not on a yarn, selects the wire.
             selectedWire = selected == null ? WireAt(e.Location) : null;
             if (selectedWire != null)
             {
@@ -1776,7 +1776,7 @@ namespace YarnDesignEditor
             if (e.Buttons == MouseButtons.Primary && placing == null && selectedWire != null
                 && model.Wires.Find(w => w.Number == selectedWire).Sections is { } wire && wire.All(s => s.Controls != null))
             {
-                // On the selected wire (DESIGN.md M7 step 4): a double click on a control point removes it, elsewhere on a
+                // On the selected wire: a double click on a control point removes it, elsewhere on a
                 // section adds one. The ends of each section stay.
                 for (int s = 0; s < wire.Count; s++)
                 {

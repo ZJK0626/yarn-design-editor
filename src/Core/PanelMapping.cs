@@ -4,7 +4,7 @@ namespace YarnDesignEditor.Core;
 // The same location is valid on the 2D and the 3D mesh, because both share the triangle list.
 public readonly record struct MeshPoint(int Triangle, double A, double B, double C);
 
-// Barycentric mapping between the 2D and 3D mesh of a panel. See DESIGN.md Section 5.
+// Barycentric mapping between the 2D and 3D mesh of a panel.
 public static class PanelMapping
 {
     // Finds the triangle of the 2D mesh that contains p. Returns null if p is outside the panel.
@@ -34,7 +34,7 @@ public static class PanelMapping
 
     // A grid over the 2D mesh. Each cell lists, in index order, the triangles whose bounding box touches it, so
     // Locate2d tests a few triangles instead of all of them. Checking and placing a yarn locate thousands of points on
-    // every mouse move, and a panel has up to about 12,000 triangles; testing them all made placing slow (DESIGN.md M6).
+    // every mouse move, and a panel has up to about 12,000 triangles; testing them all made placing slow.
     // `Cells` holds the start index of each triangle in Panel.Triangles. The bounding boxes are grown by 1e-6 mm, so a
     // point that Locate2d accepts within its rounding tolerance is still in the cell of its triangle.
     sealed record Grid(double MinX, double MinY, double Cell, int Columns, int Rows, List<int>[] Cells);

@@ -1,6 +1,6 @@
 namespace YarnDesignEditor.Core;
 
-// Maps points across a seam, from one panel edge to the panel edge sewn to it (DESIGN.md M4).
+// Maps points across a seam, from one panel edge to the panel edge sewn to it.
 public static class SeamMapping
 {
     // The point of side `to` that is sewn to point p of side `from`. p is first moved to the nearest point of `from`.

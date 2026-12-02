@@ -1,6 +1,6 @@
 namespace YarnDesignEditor.Core;
 
-// How much the fabric is stretched in the draped garment (DESIGN.md M8). Each triangle maps linearly from its 2D
+// How much the fabric is stretched in the draped garment. Each triangle maps linearly from its 2D
 // triangle in the pattern to its 3D triangle on the garment. The two singular values of that map are the principal
 // stretches: how much longer the fabric got in its most and in its least stretched direction. Their product is how much
 // its area grew.
@@ -45,7 +45,7 @@ public static class Stretch
         return most;
     }
 
-    // How much the fabric of a triangle is stretched in the 2D direction (dx, dy), in percent (DESIGN.md M8 step 2):
+    // How much the fabric of a triangle is stretched in the 2D direction (dx, dy), in percent:
     // the most over all poses of the panel (step 3). A yarn is only harmed by stretch along it, so its check uses this
     // and not the largest stretch.
     public static double Along(Panel panel, int triangle, double dx, double dy)
