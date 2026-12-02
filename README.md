@@ -2,8 +2,6 @@
 
 A Rhino 8 plugin for placing electronic yarns on a garment. The garment comes from CLO 3D: its flat pattern pieces and its draped 3D shape. You place yarns on the flat pattern in the plugin's panel, and Rhino shows them on the 3D garment. The plugin checks each yarn, generates the wires between the yarns, and has an assistant that suggests where each kind of yarn fits.
 
-This is a research prototype. The yarn specifications, the wiring rules, and the assistant's rules are placeholders unless a data file names a source. Do not use its output for fabrication.
-
 ## What you need
 
 - Windows with Rhino 8. Developed and tested with Rhino 8.35.
