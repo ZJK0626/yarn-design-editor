@@ -69,9 +69,3 @@ Data files that you may want to change:
 
 - `src/Core/YarnLibrary.json`: the yarn types and their values.
 - `src/Core/Guide.json`: what the assistant offers and where it suggests each yarn type. All of it is a placeholder draft.
-
-## Notes
-
-- Comments in the code refer to `DESIGN.md` and `AGENTS.md`. These are the project's working notes and are not part of this repository.
-- The sample garments were exported from CLO 3D and include a CLO avatar. They are here to try and to test this plugin.
-- The electronic yarns are those of the Circuit2Yarn toolkit.
